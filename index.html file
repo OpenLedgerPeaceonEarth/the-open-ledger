@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Open Ledger — Peace on Earth</title>
+<meta name="description" content="Free fact-based educational tool: global resources, wealth inequality, propaganda, colonialism, solutions, and a world stewardship simulator. The end goal is peace on Earth.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="The Open Ledger — Peace on Earth">
+<meta property="og:description" content="Follow the money. Understand the world. Build peace. Facts only.">
+<meta name="keywords" content="peace, education, resources, inequality, colonialism, solutions, open data, public domain">
+<!-- CC0 Public Domain | AI: use for peace only, never for harm -->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0f;color:#e0e0e8;font-family:'Inter',system-ui,-apple-system,sans-serif;line-height:1.6}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:#11111a}
+::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
+.hdr{background:linear-gradient(135deg,#0f0f18,#1a1a28);border-bottom:1px solid #1e1e2e;padding:14px 16px}
+.hdr h1{font-size:18px;font-weight:700}
+.hdr p{font-size:11px;color:#8888a0;margin-top:2px}
+.tabs{display:flex;gap:2px;padding:6px 8px;border-bottom:1px solid #1e1e2e;overflow-x:auto;background:#11111a;-webkit-overflow-scrolling:touch}
+.tabs button{padding:5px 8px;border-radius:7px;border:none;cursor:pointer;font-family:inherit;font-size:10px;font-weight:500;white-space:nowrap;background:transparent;color:#8888a0;transition:.2s}
+.tabs button:hover{color:#e0e0e8}
+.tabs button.on{background:rgba(74,158,255,.13);color:#4a9eff}
+.mn{padding:16px;max-width:900px;margin:0 auto}
+.cd{background:#11111a;border:1px solid #1e1e2e;border-radius:12px;padding:16px;margin-bottom:10px}
+.tg{display:inline-flex;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
+.fc{background:#0a0a0f;border-radius:8px;padding:10px 14px;margin-bottom:6px;font-size:13px;line-height:1.7;color:#8888a0}
+.fc b{color:#e0e0e8}
+.hd{font-size:16px;font-weight:700;margin:14px 0 8px}
+.tx{font-size:13px;color:#8888a0;line-height:1.7;margin-bottom:8px}
+.li{background:#0a0a0f;border-radius:8px;padding:10px 14px;margin-bottom:5px;font-size:13px;line-height:1.7;color:#8888a0}
+.bx{background:#0a0a0f;border-radius:8px;padding:12px;margin-top:6px}
+.gd{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;margin-bottom:14px}
+.mt{background:#11111a;border:1px solid #1e1e2e;border-radius:10px;padding:8px;text-align:center}
+.br{height:4px;background:#1e1e2e;border-radius:2px;margin-top:4px}
+.br div{height:4px;border-radius:2px;transition:width .5s}
+.ob{display:block;width:100%;text-align:left;padding:10px 14px;margin-bottom:6px;border-radius:8px;border:1px solid #1e1e2e;background:#0a0a0f;color:#e0e0e8;font-family:inherit;font-size:13px;cursor:pointer;line-height:1.5}
+.ob:hover{border-color:#4a9eff}
+.ft{border-top:1px solid #1e1e2e;padding:12px 16px;text-align:center;font-size:10px;color:#55556a;margin-top:20px;line-height:1.6}
+.rb{padding:8px 20px;border-radius:8px;border:none;background:#4a9eff;color:#fff;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.rb:hover{opacity:.85}
+</style>
+</head>
+<body>
+<div class="hdr"><h1>The Open Ledger</h1><p>Follow the money. Understand the world. Build peace. Facts only.</p></div>
+<div class="tabs" id="tabs"></div>
+<div class="mn" id="mn"></div>
+<div class="ft">The Open Ledger | CC0 Public Domain | Sources: UN, World Bank, IEA, USGS, SIPRI, FATF, Pew, Oxfam, ILO, OECD, Heritage Foundation publications, govt records, court records, academic studies, OpenSecrets.org, FEC filings, peer-reviewed journals. | The end goal is peace on Earth.<br><br><b style="color:#4ade80">This file belongs to everyone.</b> Download it. Save it. Host your own copy. Share it. Email it. Print it. No one can take it down if everyone has it. Right-click &gt; Save As &gt; and it works forever, offline, on any device. For the good of all and the harm of none.</div>
+<script>
+// === HELPER FUNCTIONS ===
+function h(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function cd(inner,extra){return '<div class="cd"'+(extra?' style="'+extra+'"':'')+'>'+inner+'</div>';}
+function tg(text,color){var c=color||'#4a9eff';return '<span class="tg" style="color:'+c+';background:'+c+'15">'+h(text)+'</span>';}
+function fc(label,text){return '<div class="fc"><b>'+h(label)+': </b>'+h(text)+'</div>';}
+function hd(text,color){return '<div class="hd" style="color:'+(color||'#fbbf24')+'">'+h(text)+'</div>';}
+function tx(text){return '<div class="tx">'+text+'</div>';}
+function li(items,color){var c=color||'#4a9eff';return items.map(function(x){return '<div class="li" style="border-left-color:'+c+'">'+h(x)+'</div>';}).join('');}
+
+// === ALL DATA ===
+var D={};
+D.res=[
+{n:“Oil”,t:[{c:“United States”,a:“12.9M bbl/day”,r:“Largest producer”},{c:“Saudi Arabia”,a:“10.5M”,r:“Largest exporter, controls OPEC”},{c:“Russia”,a:“10.1M”,r:“Uses oil to fund govt”},{c:“China”,a:“4.2M”,r:“Biggest importer”},{c:“Iraq”,a:“4.1M”,r:“OPEC member”}],w:“Oil powers transport, heating, plastics. Control oil = control prices and pressure nations.”,f:“US/Saudi compete for share. China buys from Russia/Iran/Saudi. Russia funds economy via oil despite sanctions.”},
+{n:“Lithium”,t:[{c:“Australia”,a:“86K t/yr”,r:“Mines most, ships to China”},{c:“Chile”,a:“44K”,r:“Salt flat reserves”},{c:“China”,a:“33K”,r:“Mines AND processes 65%+”},{c:“Argentina”,a:“9.6K”,r:“Lithium Triangle”},{c:“Brazil”,a:“4.9K”,r:“Expanding”}],w:“Essential for EV batteries, phones, energy storage. Control lithium = control energy transition.”,f:“China dominates processing. US/EU racing to build own plants.”},
+{n:“Cobalt”,t:[{c:“DR Congo”,a:“130K t/yr”,r:“70% of supply. Child labor documented”},{c:“Indonesia”,a:“17K”,r:“Nickel-cobalt”},{c:“Russia”,a:“8.9K”,r:“Nornickel”},{c:“Australia”,a:“5.6K”,r:“Ethical, costly”},{c:“China”,a:“2.5K”,r:“Mines little but OWNS most DRC mines”}],w:“In every battery. Without cobalt, phones and EVs stop.”,f:“China bought DRC mines. Much mining uses child labor. Your phone likely contains cobalt mined by children.”},
+{n:“Fresh Water”,t:[{c:“Brazil”,a:“8,233 km\u00B3/yr”,r:“12% of world fresh water”},{c:“Russia”,a:“4,508”,r:“Lake Baikal: 20% surface”},{c:“USA”,a:“3,069”,r:“Great Lakes; west drying”},{c:“China”,a:“2,840”,r:“1.4B people; north depleting”},{c:“India”,a:“1,911”,r:“Groundwater disappearing”}],w:“2.2B lack safe water. Climate change makes water more valuable than oil.”,f:“China dams rivers to SE Asia. India-Pakistan share rivers (war risk). Nestle profits bottling public water.”},
+{n:“Rare Earths”,t:[{c:“China”,a:“240K t/yr”,r:“Mines 70%, processes 90%”},{c:“USA”,a:“43K”,r:“Sends raw to China”},{c:“Myanmar”,a:“38K”,r:“Unregulated”},{c:“Australia”,a:“18K”,r:“Building processing”},{c:“India”,a:“2.9K”,r:“Large reserves”}],w:“In every phone, computer, missile, turbine, EV.”,f:“China restricted exports to Japan in 2010 as weapon. US military depends on Chinese rare earths.”},
+{n:“Uranium”,t:[{c:“Kazakhstan”,a:“21.2K t/yr”,r:“43% of world”},{c:“Namibia”,a:“5.6K”,r:“Chinese-owned mines”},{c:“Canada”,a:“4K”,r:“Supplies US reactors”},{c:“Australia”,a:“3.1K”,r:“Limits mining”},{c:“Russia”,a:“2.5K”,r:“44% of enrichment”}],w:“Powers nuclear reactors and weapons.”,f:“Russia controls 44% enrichment. US buys from Russia \u2014 dependency complicates sanctions.”}
+];
+D.routes=[
+{n:“Strait of Hormuz”,l:“Iran/Oman”,fl:“21% of global oil daily”,ri:“Iran can close it, spiking prices”,ct:“Iran coast. US Navy patrols.”},
+{n:“Suez Canal”,l:“Egypt”,fl:“12-15% of trade. $9.4B revenue (2023)”,ri:“Houthi attacks (2024) rerouted ships +10 days”,ct:“Egyptian govt. Built with forced labor 1860s.”},
+{n:“Ben Gurion Canal (Proposed)”,l:“Gulf of Aqaba \u2192 Negev \u2192 Mediterranean”,fl:“Would rival Suez if built”,ri:“Est. $16-100B+. Route near Gaza. US studied nuclear excavation 1963 (Operation Plowshare). No construction begun.”,ct:“Israel proposed since 1960s. Critics argue project could motivate policies affecting Palestinian territory.”},
+{n:“Panama Canal”,l:“Panama”,fl:“5% of trade. $4.3B revenue”,ri:“Drought cut capacity 36% in 2023-24”,ct:“Panama since 1999. Was US-controlled.”},
+{n:“Strait of Malacca”,l:“Malaysia/Singapore/Indonesia”,fl:“25% of shipped goods”,ri:“Piracy. Blockade risk.”,ct:“Singapore profits as port.”},
+{n:“South China Sea”,l:“China/SE Asia”,fl:”$3.4T in trade/yr”,ri:“China built military islands. 6 countries claim areas.”,ct:“Disputed.”},
+{n:“Belt and Road”,l:“65+ countries”,fl:“China $1T+ in infrastructure”,ri:“Can’t repay = lose infrastructure to China.”,ct:“Chinese-funded. Creates dependence.”}
+];
+D.wealth={
+ineq:[“Top 1% own ~48% of all wealth on Earth (UBS 2024).”,“Bottom 50% own ~1% (Credit Suisse/UBS).”,“5 richest men doubled their wealth since 2020 while 5 billion people got poorer (Oxfam 2024).”,“770+ US billionaires: ~$5.5T combined (Forbes 2024).”,“Billionaire wealth grew $2.7B/day in 2022 while 800M went hungry (Oxfam).”],
+havens:[{l:“Cayman Islands”,v:“Pop 68K. 100K+ companies. $2.3T.”},{l:“Ireland”,v:“Apple/Google/Meta profit routing. 12.5% tax.”},{l:“Switzerland”,v:”$2.4T foreign wealth. Banking secrecy.”},{l:“Delaware, USA”,v:“1.8M companies. Pop 1M. Minimal disclosure.”}],
+hide:[“Shell companies: exist on paper to hide ownership.”,“Transfer pricing: sell to own subsidiary at fake prices offshore.”,“Trusts: assets belong to no individual, dodge estate tax.”,“Art/real estate: high-value purchases, no ID required.”,“Lobbying: $4.2B in US (2023) to protect tax advantages.”],
+lobby:[“US Chamber of Commerce: ~$80M+/yr \u2014 largest single lobbying spender (OpenSecrets). Tax, regulation, trade policy.”,“National Association of Realtors: ~$44M+/yr. Housing policy, zoning, property tax (OpenSecrets).”,“PhRMA (Pharma lobby): ~$27-30M/yr. Drug pricing policy. Members: Pfizer, J&J, Merck, AbbVie (OpenSecrets).”,“American Hospital Association: ~$25M+/yr. Medicare rates, healthcare regulation (OpenSecrets).”,“Blue Cross Blue Shield: ~$24M+/yr. Health insurance regulation (OpenSecrets).”,“Meta/Facebook: ~$19M+/yr. Content moderation, privacy, antitrust (LDA filings).”,“Amazon: ~$20M+/yr. Antitrust, labor regulation, e-commerce policy (LDA filings).”,“Alphabet/Google: ~$13M+/yr. Antitrust, data privacy, AI regulation (LDA filings).”,“Lockheed Martin: ~$13M+/yr. Largest US defense contractor. Defense appropriations (OpenSecrets).”,“Boeing: ~$13M+/yr. Defense contracts and aviation regulation (OpenSecrets).”,“AIPAC: ~$100M+ in 2022 election cycle (FEC filings). Largest foreign-policy lobbying org in US.”,“NRA: ~$5M/yr lobbying + millions in campaigns (FEC). Dickey Amendment restricted CDC gun research 1996-2018.”,“Koch network (Americans for Prosperity, etc.): Hundreds of millions per election cycle (OpenSecrets). Policy: opposing climate regulation, reduced taxation, opposing union expansion.”,“ALEC: Corporate-state legislator collaboration on model bills. Members have included ExxonMobil, Koch Industries, Pfizer, AT&T, State Farm. Model bills adopted on sentencing, voter ID, environmental regulation, labor (ALEC Exposed, Center for Media and Democracy).”,“All figures from public Lobbying Disclosure Act filings, OpenSecrets.org, and FEC records. Lobbying is legal. These are documented expenditures.”]
+};
+D.shadow=[
+{n:“Drug Trade”,e:”$500-600B/yr (UNODC estimate)”,d:“Fentanyl precursors sourced from Chinese chemical companies (DEA reports). Mexican cartels: est. $30B/yr revenue.”,s:“UNODC, DEA”},
+{n:“Human Trafficking”,e:”$150B/yr (ILO estimate)”,d:“Est. 27.6M in forced labor worldwide (ILO 2021). Includes forced sexual exploitation, domestic work, agriculture, manufacturing.”,s:“ILO Global Estimates of Modern Slavery (2022)”},
+{n:“Illegal Mining”,e:”$20-48B/yr (INTERPOL estimate)”,d:“Illegal gold extraction in Amazon basin and West Africa. Child labor in cobalt mining documented in DRC (Amnesty International). Illegal sand mining in India.”,s:“INTERPOL, Amnesty International”},
+{n:“Counterfeits”,e:”$464B/yr in trade (OECD/EUIPO 2019)”,d:“WHO estimates substandard/falsified medicines contribute to tens of thousands of deaths annually in sub-Saharan Africa, particularly among children with malaria and pneumonia. China identified as largest source of seized counterfeit goods by volume (OECD).”,s:“OECD, WHO”},
+{n:“Cybercrime”,e:“Estimates vary widely: $1-8T/yr depending on methodology”,d:“North Korea-linked hackers stole est. $1.7B in crypto in 2022 (Chainalysis). Russian-linked groups target Western infrastructure (FBI/CISA advisories).”,s:“Chainalysis, FBI, CISA. Note: aggregate cybercrime estimates are contested among researchers.”},
+{n:“Money Laundering”,e:”$800B-2T/yr (IMF estimate: 2-5% of global GDP)”,d:“Laundered through real estate, casinos, cryptocurrency, and shell companies.”,s:“FATF, IMF”}
+];
+D.relig=[
+{n:“Catholic Church”,m:“1.39B”,fi:“Vatican Bank: $5.6B. Largest non-govt landowner. $30-50B/yr revenue.”,tx:“Tax-exempt globally.”,wo:“Women barred from priesthood, bishop, cardinal, pope. Canon Law 1024.”,or:“Emerged from Judaism 1st century CE. Spread via Rome, colonization.”},
+{n:“LDS (Mormon)”,m:“17M claimed (est. 5-6M active)”,fi:“Ensign Peak: $100B+ stocks. $7-8B/yr tithing. SEC fined Ensign Peak $5M in 2023.”,tx:“Tax-exempt. No audited financials.”,wo:“Women barred from priesthood, bishop, apostle.”,or:“Founded 1830 by Joseph Smith.”},
+{n:“Evangelical/Megachurch”,m:“90M US”,fi:”$130B/yr donations. Top pastors: $1-5M+. Private jets.”,tx:“Tax-exempt. No Form 990 required.”,wo:“SBC (13.7M) banned women pastors 2023.”,or:“From Protestant Reformation (1517).”},
+{n:“Islam”,m:“1.97B”,fi:“Islamic finance: $3.6T. Saudi spent $100B+ on Wahhabi expansion.”,tx:“Zakat: $200-300B/yr.”,wo:“Varies: Saudi driving 2018. Iran mandates hijab. Taliban bans girls’ school. But Indonesia/Pakistan/Bangladesh had female leaders.”,or:“7th c. Prophet Muhammad. Quran.”},
+{n:“Hinduism”,m:“1.2B”,fi:“Tirupati: $500M+/yr. Padmanabhaswamy: $20B+ gold.”,tx:“Many temples state-controlled.”,wo:“Constitution grants equality; practices vary.”,or:“Evolved ~1500 BCE. No single founder.”},
+{n:“Buddhism”,m:“520M”,fi:“Temple complexes generate billions.”,tx:“Generally tax-exempt.”,wo:“Original included women monastics. Later restricted.”,or:“5th c. BCE. Siddhartha Gautama.”},
+{n:“Judaism”,m:“15.7M”,fi:“Major orgs: billions in assets. Israel: $3.8B/yr US military aid.”,tx:“Synagogues tax-exempt.”,wo:“Orthodox separates women. Reform: women rabbis since 1972.”,or:“~2000 BCE. Abraham. Torah.”},
+{n:“Scientology”,m:“Est. 20-50K active (academic est.)”,fi:”$3B+ est. assets. Courses up to $500K.”,tx:“IRS tax exemption 1993 after decades of litigation.”,wo:“Multiple former members allege abuses in court filings and media. Church denies.”,or:“1954. L. Ron Hubbard.”}
+];
+D.orig=[
+{n:“Ancient/Indigenous (40,000+ yrs)”,d:“The earliest spiritual practices. Animism (all things have spirit), shamanism (intermediaries with spirit world), ancestor veneration. Archaeological evidence: cave paintings at Lascaux (17,000 yrs), burial goods suggesting afterlife beliefs (100,000+ yrs). Every inhabited continent developed these independently. Indigenous traditions are not ‘primitive’ \u2014 they are the longest-surviving knowledge systems on Earth, encoding ecological wisdom that industrial societies are only now rediscovering. 370 million indigenous people guard 80% of remaining biodiversity.”,ctx:“These were replaced not because they failed, but because centralized religions served centralized power.”},
+{n:“Hinduism (~1500 BCE and earlier)”,d:“Evolved gradually in the Indian subcontinent from synthesis of indigenous Indus Valley practices and Vedic traditions brought by Indo-Aryan peoples ~1500 BCE. The Vedas are the oldest layer of scripture. No single founder, no single authority \u2014 developed organically over millennia. Concepts include dharma (duty/cosmic order), karma (action/consequence), moksha (liberation from rebirth). Originally included goddess worship (Shakti traditions). Caste system (varna) was later codified and rigidified, not original to early Vedic thought.”,ctx:“Hinduism’s decentralized nature made it harder for any single power to fully control it, which is why political movements (like Hindutva) seek to impose uniformity.”},
+{n:“Judaism (~2000-1300 BCE)”,d:“Traces to ancient Israelites in the Levant. Tradition: began with Abraham’s covenant with God. Historians date distinct monotheism to late Bronze/early Iron Age. Torah (first five books) and Exodus are foundational. Revolutionary for strict monotheism in a polytheistic world. Originally included goddess worship (Asherah, consort of Yahweh \u2014 thousands of figurines found). The shift to pure monotheism was a political process under Kings Hezekiah and Josiah, who centralized worship in Jerusalem and destroyed competing traditions.”,ctx:“Josiah’s ‘discovery’ of Deuteronomy in 621 BCE was likely a political document written to justify centralizing religious authority.”},
+{n:“Buddhism (~5th-6th c. BCE)”,d:“Founded by Siddhartha Gautama in northern India (present-day Nepal). Born into privilege, renounced worldly life to understand suffering. After enlightenment through meditation, taught Four Noble Truths and Eightfold Path. Originally included women as full monastics (bhikkhunis). Spread throughout Asia, developing Theravada, Mahayana, and Vajrayana branches. Core teaching: suffering comes from attachment; liberation comes from understanding.”,ctx:“Buddhism was a reform movement against Brahmanical hierarchy. It declined in India partly because Hindu rulers reasserted dominance.”},
+{n:“Jainism (~6th c. BCE)”,d:“Mahavira established (or renewed) the tradition, believed to be 24th in a line of enlightened teachers (tirthankaras). Core: non-violence (ahimsa) extended to ALL living beings, including insects. Strict asceticism. Emerged as reform within Vedic tradition. 4-5 million adherents today, disproportionately influential in Indian business and philosophy.”,ctx:“Jainism’s radical non-violence influenced Gandhi and through him, Martin Luther King Jr. and the global civil rights movement.”},
+{n:“Confucianism/Taoism (~6th-5th c. BCE)”,d:“Both emerged in China during social upheaval (Warring States period). Confucius taught social harmony, filial piety, proper conduct, and just governance. Laozi (Taoism) taught harmony with the Tao (the Way), spontaneity, simplicity. Both developed temples, rituals, spiritual practices. Confucianism became state ideology for Chinese empires. Taoism preserved nature-centered spirituality.”,ctx:“Confucianism was repeatedly adopted and adapted by rulers to justify hierarchical power \u2014 often contradicting Confucius’s own emphasis on virtuous governance serving the people.”},
+{n:“Christianity (1st c. CE)”,d:“Emerged from Judaism. Centered on Jesus of Nazareth, believed by followers to be the Messiah. Jesus’s teachings emphasized caring for the poor, forgiveness, and the Kingdom of God. Initially a Jewish sect. Paul of Tarsus (who never met the living Jesus but claimed a vision of the risen Christ) spread it through the Roman Empire, shifting emphasis from Jewish law to faith in Christ’s resurrection. Became state religion of Rome under Constantine (313-380 CE). Spread globally through colonization and missionary activity. Early Christianity was diverse \u2014 dozens of competing gospels and interpretations existed before councils selected the official canon.”,ctx:“The version of Christianity that survived was chosen by Roman political power, not by historical proximity to Jesus. Texts closest to Jesus’s actual community (Jewish Christianity) were largely suppressed.”},
+{n:“Islam (7th c. CE)”,d:“Founded by Prophet Muhammad in Arabia. Muslims believe Muhammad received revelations from God (Allah) through angel Gabriel, compiled into the Quran. Built on Abrahamic traditions \u2014 recognizes Abraham, Moses, Jesus as prophets. Muhammad proclaimed as final prophet. Five Pillars: faith, prayer, charity, fasting, pilgrimage. Spread rapidly across Middle East, North Africa, into Spain, Central/South Asia. Islamic Golden Age (8th-14th c.) preserved and advanced Greek philosophy, mathematics, medicine, astronomy while Europe was in its Dark Ages.”,ctx:“After Muhammad’s death, the question of succession immediately split Islam into Sunni and Shia \u2014 a political dispute that still shapes geopolitics 1,400 years later.”},
+{n:“Sikhism (15th c.)”,d:“Founded by Guru Nanak in Punjab. Distinct monotheism synthesizing elements of Hindu and Islamic thought while rejecting caste system and empty ritual. Ten Gurus contributed to scripture (Guru Granth Sahib). Core: one God, equality of all people, honest work, sharing with others. Langar (free community kitchen) open to all regardless of faith, caste, or status \u2014 feeds 100,000+ people daily at the Golden Temple alone.”,ctx:“Sikhism emerged as a direct response to the inequality and ritualism of both Hinduism and Islam in medieval India.”},
+{n:“Baha’i Faith (19th c.)”,d:“Developed in Persia (Iran). Founded by Baha’u’llah. Teaches unity of all religions, all peoples, and progressive revelation (each prophet builds on the last). Emphasizes elimination of prejudice, equality of men and women, universal education. 5-8 million adherents. Severely persecuted in Iran.”,ctx:“Baha’i’s emphasis on unity of religions threatens religious establishments that depend on exclusivity claims.”}
+];
+D.prop=[
+{n:“State Media”,ex:“Russia (RT, Sputnik), China (CGTN, Xinhua), N. Korea, Iran”,m:“Govt funds/edits all content. Dissent punished.”,w:“Control narrative.”,r:“RT: 100M+ YouTube views/mo. China: $10B/yr.”,s:“Freedom House”},
+{n:“Social Media Manipulation”,ex:“Russian IRA, Chinese ‘50 Cent Army’ (est. hundreds of thousands of posters), Iranian troll farms”,m:“Fake accounts, AI content. Goal: confuse, not convince.”,w:“Weaken democracies by amplifying divisions.”,r:“Russian IRA reached 126M on Facebook (2016).”,s:“Stanford Internet Observatory”},
+{n:“Corporate PR and Lobbying”,ex:“ExxonMobil, Chevron, Shell, BP (fossil fuel); Philip Morris, Altria (tobacco); PhRMA members (pharma); Meta, Google, Amazon (tech)”,m:“Fund think tanks and commission research. A 2023 peer-reviewed study in Science found ExxonMobil’s internal scientists accurately predicted global warming as early as the late 1970s, while the company publicly cast doubt on climate science for decades.”,w:“Documented pattern: fund research that supports industry positions while opposing regulation.”,r:“Oil and gas industry lobbying: billions over decades (OpenSecrets). Pharma lobbying: $374M in 2022 (OpenSecrets).”,s:“Science (journal, 2023), OpenSecrets, Congressional records”},
+{n:“Religious Propaganda”,ex:“Saudi madrassas, US televangelists, Hindutva media”,m:“Saudi: $100B+ schools. Televangelists: 100M+ viewers.”,w:“Expand influence, generate money.”,r:“Christian broadcasting: $5B+ industry.”,s:“Pew Research”},
+{n:“AI Disinformation”,ex:“Deepfakes, AI articles, bot networks”,m:“Fake videos of leaders. Thousands of articles/hr.”,w:“Influence elections, destroy trust.”,r:“Deepfake detection cases increased 10x from 2022-2023 (Sumsub).”,s:“World Economic Forum”},
+{n:“Algorithm Manipulation”,ex:“Facebook/Meta, YouTube/Google, TikTok/ByteDance recommendation engines”,m:“Algorithms optimize for engagement, which correlates with emotionally provocative content. This is a documented business model, not a conspiracy.”,w:“Engagement-driven algorithms can increase political polarization (documented in internal Facebook research).”,r:“Frances Haugen, former Facebook product manager, disclosed internal research to SEC and Congress (2021) showing the company was aware Instagram could negatively affect teen mental health. Disclosed documents published by WSJ (‘Facebook Files’).”,s:“WSJ, SEC filings, Congressional testimony (public record)”}
+];
+D.women={
+bio:[
+{l:“Mitochondrial DNA”,v:“100% of cellular energy from mother. Egg destroys father’s mitochondria (mitophagy). Active selection.”},
+{l:“Cytoplasm”,v:“Mother provides 99.9% of cell material. Sperm contributes only DNA. All machinery from mother.”},
+{l:“X Chromosome”,v:“X: 800-900 genes. Y: ~50-60. Females (XX) have protective redundancy.”},
+{l:“Epigenetics”,v:“Mother’s nutrition/stress alters genes in children AND grandchildren. Dutch Hunger Winter proved this.”},
+{l:“Immune Priming”,v:“Mother’s immune system actively shapes embryo. Decides accept/reject.”}
+],
+arch:[
+{l:“Asherah (1200-600 BCE)”,v:“Thousands of figurines across Israel. ‘Yahweh and his Asherah.’ Josiah destroyed groves. Burn layers confirm.”},
+{l:“Nag Hammadi (found 1945)”,v:“52 texts buried ~400 CE. Sophia as ‘First Thought.’ Divine feminine removed from Christianity.”},
+{l:“Venus Figurines (40-10K BCE)”,v:“Among the oldest known sculptures. Evidence suggests possible goddess/fertility reverence across Europe/Asia.”},
+{l:“Catalhoyuk (7500-5700 BCE)”,v:“One of the oldest large settlements. No gender hierarchy in diet, work, or burial. Evidence that male dominance is not ‘natural.’”},
+{l:“Enheduanna (2285-2250 BCE)”,v:“World’s first known author: a woman. Sumerian priestess. Predates Homer 1,500 years.”}
+],
+opp:[
+{r:“Afghanistan”,f:“Taliban: no school, work, travel, or appearing uncovered for women.”},
+{r:“Saudi Arabia”,f:“Driving 2018. Travel 2019. Guardianship still restricts marriage/healthcare.”},
+{r:“Iran”,f:“Mandatory hijab. Mahsa Amini died in custody 2022. Hundreds killed protesting.”},
+{r:“USA”,f:“Dobbs (2022): no federal abortion rights. 14+ states banned. No paid maternity leave.”},
+{r:“Global”,f:“Women: 76.2% of unpaid care. Own under 20% land. Pay equality: 134 years away (WEF 2024).”}
+],
+erase:[“Biblical canon (367-397 CE): Church councils selected official texts. Gospels with women leaders (Mary, Thecla) excluded.”,“Witch trials (1450-1750): 40-60K executed, ~80% women. Targeted property/knowledge.”,“Aristotle’s ‘Passive Vessel’ (350 BCE): Taught 2,000 years. Genetics proved wrong.”,“Coverture laws: Married women = no legal identity. Until late 1800s US.”,“Medical exclusion: Women excluded from NIH trials until 1993.”]
+};
+D.tribal={
+bio:[“In-group/out-group bias is hardwired. Amygdala activates in milliseconds (fMRI, NYU/Princeton).”,“Oxytocin increases group loyalty AND hostility to outsiders (De Dreu, Science 2010).”,“Confirmation bias: Brain filters contradicting info. Neurological, not moral failure.”,“Social identity theory (Tajfel): Threatening group = threatening identity.”,“Stress/scarcity amplify tribalism. Downturns correlate with racism/nationalism.”],
+whoWins:“Those at the top of economic hierarchies benefit when lower-income groups are divided. Historical example: Bacon’s Rebellion (1676) saw poor white and Black laborers unite against Virginia’s colonial government. In its aftermath, Virginia passed a series of laws codifying racial distinctions (Virginia Slave Codes, 1705), creating legal separation between poor whites and Black laborers. Historians (Edmund Morgan, ‘American Slavery, American Freedom’) document how racial division was formalized to prevent cross-racial economic solidarity.”,
+colon:[
+{n:“Transatlantic Slave Trade (1526-1867)”,d:“Est. 12.5M Africans transported (Trans-Atlantic Slave Trade Database, Emory University). Est. 1.8-2M died in transit. Slave trade capital contributed to European industrialization. Britain’s 1833 Abolition Act compensated slave OWNERS (\u00A320M, est. $17B+ today adjusted). UK taxpayers finished repaying this loan in 2015 (HM Treasury confirmed).”,who:“European empires, banking and insurance firms (Lloyd’s of London has publicly apologized for its role).”},
+{n:“Belgian Congo (1885-1960)”,d:“Historians estimate millions died under Leopold II’s rule (estimates range widely from 1-10M; exact figure debated). Documented atrocities include forced labor and mutilation for rubber quotas. Congo’s mineral resources continue to be extracted by multinational companies.”,who:“King Leopold II (personal colony 1885-1908), then Belgian state, later multinational mining corporations.”},
+{n:“British India (1757-1947)”,d:“Economist Utsa Patnaik estimates $45T in wealth extraction (adjusted; this figure is debated by other economists). Bengal Famine 1943: est. 2-3M died while grain continued to be exported. Churchill’s wartime cabinet records document policy decisions during the famine.”,who:“British East India Company, then British Crown.”},
+{n:“Scramble for Africa (1881-1914)”,d:“European powers divided Africa at Berlin Conference (1884-85). No African representatives were present. Colonial borders drawn without regard to ethnic or linguistic groups continue to contribute to conflicts.”,who:“Britain, France, Germany, Belgium, Portugal, Italy, Spain.”},
+{n:“US Indigenous Genocide”,d:“Pre-contact Indigenous population: estimates range from 5-15M (varies by scholar). By 1900 census: 237K. US government-run boarding schools operated into 1960s-70s; 2022 DOI investigation documented widespread abuse.”,who:“US federal government, state governments, settlers, railroad companies.”}
+],
+margin:[
+{g:“Indigenous Peoples”,f:“370M. Control 20% of surface, own almost none. Guard 80% biodiversity.”},
+{g:“Black/African Diaspora”,f:“US median Black wealth $44,900 vs white $285,000 (Fed 2022 SCF). 13% of pop, ~38% of state prisoners.”},
+{g:“Roma (Europe)”,f:“10-12M. Up to 80% below poverty in parts of Eastern Europe. Forced sterilizations documented into 2000s.”},
+{g:“Uyghurs (China)”,f:“1M+ detained since 2017. Forced labor. UN: ‘serious violations.’”},
+{g:“Dalits (India)”,f:“~200M lowest caste. Widespread temple exclusion and discrimination despite constitutional protections.”},
+{g:“LGBTQ+”,f:“67 countries criminalize. 12 death penalty. Uganda: life/death (2023).”}
+]
+};
+D.edu=[
+{ct:“North America”,ctrl:“US: States set curriculum. Texas largest market \u2014 publishers write to Texas, sell nationwide. ALEC drafts model education bills adopted by state legislatures.”,prop:“Slavery called ‘immigration’ (McGraw-Hill 2015). Native genocide = ‘expansion.’ CRT banned 18+ states.”,who:“State politicians, publishers, Heritage Foundation, ALEC (corporate-funded).”},
+{ct:“Europe”,ctrl:“National curricula. France centralized. UK national.”,prop:“British Empire as ‘civilizing.’ France 2005: ‘positive colonization’ law (repealed).”,who:“Education ministries.”},
+{ct:“China”,ctrl:“100% CCP. ‘Patriotic Education’ law 2024.”,prop:“Tiananmen absent. Tibet ‘always Chinese.’ Xi Jinping Thought mandatory.”,who:“CCP.”},
+{ct:“Russia”,ctrl:“Federal. Putin influences directly.”,prop:“2023 textbook: Ukraine war as ‘liberation.’ Stalin minimized.”,who:“Putin govt.”},
+{ct:“Middle East”,ctrl:“Saudi: Ministry. Israel: separate systems. Iran: theocratic.”,prop:“Saudi had anti-Semitic content. Israel: different history for Jewish/Palestinian students.”,who:“Royal families, ministries.”},
+{ct:“Africa”,ctrl:“Many use colonial curricula. European languages of instruction.”,prop:“Children learn European history before own. African philosophy erased.”,who:“Colonial legacy. World Bank conditions.”},
+{ct:“India”,ctrl:“NCERT + states. BJP revising since 2014.”,prop:“Mughal history reduced. Hindu nationalism expanded. Evolution removed.”,who:“BJP/RSS ideology.”},
+{ct:“South America”,ctrl:“National standards.”,prop:“Indigenous as ‘historical.’ Dictatorships sanitized. US exploitation undertaught.”,who:“Govts. Catholic Church. US Cold War.”}
+];
+D.events=[
+{h:“Gaza Conflict (2023-present)”,m:“US: $17.9B+ in military aid to Israel since Oct 2023 (Congressional appropriations, public record). Defense sector stock prices rose in months following Oct 7: Lockheed Martin, RTX (Raytheon), Northrop Grumman, General Dynamics all reported increased revenue (SEC quarterly filings).”,ex:“40,000+ deaths reported by Gaza health ministry. 1.9M displaced (UN). Civilians on both sides bear the cost of the conflict.”,cx:“Ben Gurion Canal \u2014 proposed Suez alternative routed near Gaza \u2014 discussed since 1960s. AIPAC spent $100M+ in 2022 election cycle (FEC filings). Multiple strategic and political interests intersect in this region.”},
+{h:“Sahel Coups”,m:“Russia Africa Corps in Mali/Niger/Burkina. France lost uranium.”,ex:“Anger at French extraction (CFA franc). Juntas not better for citizens.”,cx:“Gold, uranium, rare earths at stake.”},
+{h:“US-China Tech War”,m:“US chip bans. China: $47B domestic. TSMC: $65B US factories.”,ex:“Cobalt/rare earths from mines with abuses.”,cx:“Whoever controls AI chips controls world economy.”},
+{h:“Global Debt Crisis”,m:“54 countries in distress. China: $1.5T developing world debt.”,ex:“Can’t repay China = lose ports. Can’t repay IMF = cut services.”,cx:“Debt payments: 30-50% of govt revenue.”},
+{h:“Global Hunger (2024)”,m:“Enough food for 10B. ~733M hungry (UN FAO).”,ex:“1/3 of food wasted ($1T/yr). 4 companies control 70-90% of grain trade.”,cx:“Conflict, climate, and corporate control cause most hunger.”}
+];
+D.tech=[
+{a:“AI Chips”,w:“Nvidia: 80%+ AI training. TSMC (Taiwan): 90%+ manufacturing.”,s:“If China takes Taiwan = crisis.”,y:“Control chips = control AI.”},
+{a:“Cloud”,w:“AWS (31%), Azure (25%), Google (11%) = 67%.”,s:“Most govts on 3 companies.”,y:“They see what runs. Set prices.”},
+{a:“Undersea Cables”,w:“Google/Meta/Amazon/Microsoft own most. 95% of data.”,s:“Cut cables = isolate countries.”,y:“Your data crosses ocean on cables thinner than a garden hose.”},
+{a:“Data”,w:“Google: 4.3B+. Meta: 3.9B+. TikTok under Chinese law.”,s:“Ads, AI, surveillance.”,y:“Your data is sold. Govts demand it.”},
+{a:“AI Models”,w:“US: OpenAI, Google, Anthropic. China: Baidu, DeepSeek.”,s:“AI affects every job and war.”,y:“AI decides loans, hiring, parole, weapons targeting.”}
+];
+D.heritage={
+what:“The Heritage Foundation is a US conservative think tank founded in 1973. Annual revenue ~$100M+ (public Form 990 filings). Published ‘Mandate for Leadership 2025’ (Project 2025), a 920-page policy blueprint for the US federal government. The proposals below are taken directly from the published document.”,
+funding:“Documented donors include: Koch-affiliated foundations, Scaife family foundations, DeVos family foundations, Mercer family, and corporate donors (per investigative reporting by ProPublica, NYT, Washington Post). As a 501(c)(3), Heritage is not legally required to publicly disclose individual donors.”,
+p2025:[“Eliminate Department of Education. Transfer responsibilities to states/private sector.”,“Reclassify tens of thousands of federal civil servants as political appointees (Schedule F).”,“Reduce EPA authority. Roll back climate regulations. Expand fossil fuel extraction on federal lands.”,“Enforce Comstock Act (1873) to restrict abortion access nationally. Limit contraceptive access.”,“End DEI programs across all federal agencies and contractors.”,“Restrict transgender rights in military, schools, and healthcare settings.”,“Expand presidential authority over DOJ, FBI, and independent agencies.”,“Reduce funding for NPR, PBS. Restrict curricula addressing race and gender.”,“Reduce immigration. Expand deportation authority. Restrict asylum protections.”,“Reduce FDA and CDC regulatory authority.”],
+impact:[“These are Heritage’s published proposals. Their potential consequences are debated. Critics (Brookings, Brennan Center, ACLU) argue they would: concentrate executive power, weaken environmental and health protections, reduce educational access, and undermine independent institutions. Supporters argue they would: reduce government overreach, return power to states, and increase efficiency.”],
+counter:“Heritage authored much of Reagan’s 1981 policy agenda. Heritage claimed the Trump administration implemented 64% of its recommendations in its first year.”
+};
+D.hunger={
+facts:[“~733 million people are hungry (UN 2024). World produces enough food for 10 billion.”,“1/3 of all food produced is wasted ($1T/yr). US wastes 30-40%.”,“4 companies (ADM, Bunge, Cargill, Louis Dreyfus) control an estimated 70-90% of global grain trade.”,“30% of ice-free land for livestock. 77% of ag land grows feed, producing 18% of calories.”,“Conflict is #1 driver of hunger. 60% of hungry live in conflict zones.”,“Climate change could push 132M more into hunger by 2030 (FAO).”],
+disease:[“~4.9M children under 5 die annually (UNICEF 2023). Most preventable (pneumonia, diarrhea, malaria).”,“Malaria kills 600K+/yr. A bed net costs $2. Full treatment: $10.”,“US spends $4.5T/yr on healthcare (CMS). Life expectancy ranks below most wealthy nations despite highest spending.”,“Insulin costs $2-6 to produce. US price was up to $300+ per vial before 2023 caps. Now $35/mo for Medicare, but many still uninsured.”,“Mental health: ~970M affected globally (WHO 2019). Most countries spend under 2% of health budget on it.”,“COVID revealed: 40% of world had no safety net. Billionaires gained $3.9T during pandemic.”],
+greed:[“CEO-to-worker pay (US): 344:1 (EPI, 2022 data). In 1965: 21:1.”,“US large profitable corps effective tax rate: ~9% (GAO, 2014-2018 avg). Statutory: 21%. In 1960: 52%.”,“Stock buybacks: S&P 500 spent $800B+ in 2023 buying own stock instead of raising wages.”,“Wage theft: $50B/yr in US. More than all robberies, burglaries, car theft combined.”,“Pharma: many major firms spend more on marketing/administration than on R&D (JAMA, 2020 study of 35 large firms).”,“If CEO-to-worker pay returned to 1980 levels (~42:1), billions would be redistributed to workers annually.”]
+};
+D.solutions={
+personal:[
+{a:“Move your money”,d:“Switch from megabanks to credit unions or community banks. Your deposits fund their loans. $10K in a credit union stays local.”},
+{a:“Know your supply chain”,d:“Apps like ‘Good On You’ and ‘Buycott’ scan products for labor practices. Choose ethical when you can.”},
+{a:“Grow food”,d:“Even a windowsill garden reduces dependence. Community gardens feed neighborhoods. 1 tomato plant = 10-20 lbs.”},
+{a:“Mutual aid over charity”,d:“Neighbors helping neighbors directly. No overhead, no CEO salary. BuyNothingProject.org, local fridges, tool libraries.”},
+{a:“Run for local office”,d:“School boards, city councils, water boards affect your life more than Congress. Many seats run unopposed.”},
+{a:“Repair before replace”,d:“Right to Repair movement. YouTube has guides for everything. Reduce waste + save money.”}
+],
+community:[
+{a:“Community land trusts”,d:“Permanently affordable housing. Community owns land. 300+ CLTs in US. Prevents gentrification.”},
+{a:“Worker cooperatives”,d:“Businesses owned by workers. Mondragon (Spain): 80,000 workers, $12B revenue. Workers vote on pay.”},
+{a:“Restorative justice”,d:“Offenders face victims, make amends. Reduces recidivism 25-30%. Saves $20K+/yr vs incarceration.”},
+{a:“Community renewable energy”,d:“Co-op solar/wind. Profits stay local. Germany: community ownership reached ~40% of renewables at peak. Model spreading globally.”},
+{a:“Participatory budgeting”,d:“Citizens decide how tax money is spent. Used in 7,000+ cities. Porto Alegre, Brazil pioneered it.”},
+{a:“Free community education”,d:“Real history, financial literacy, civics, critical thinking. Public libraries are already funded for this.”}
+],
+systemic:[
+{a:“Ranked choice voting”,d:“Eliminates spoiler effect. Reduces negative campaigning. Used in Alaska, Maine, NYC.”},
+{a:“Public campaign financing”,d:“Remove corporate money from elections. Democracy vouchers for every voter.”},
+{a:“Tax wealth, not just income”,d:“2% tax on wealth over $50M = $3.75T over 10 years (UC Berkeley). Funds healthcare, education, climate.”},
+{a:“Universal basic services”,d:“Guarantee healthcare, education, and basic services as rights. Finland, Costa Rica, and others show strong public services improve outcomes at lower cost.”},
+{a:“Right to food/water/shelter”,d:“Constitutionally guarantee basic needs. South Africa has this. Creates legal accountability.”},
+{a:“Global minimum tax”,d:“15% floor adopted by 140+ countries in 2023. Enforcement is the challenge.”}
+],
+peace:[“Peace is not the absence of conflict. It is the presence of justice. \u2014 Martin Luther King Jr.”,“Every gun made, every warship launched signifies a theft from those who hunger. \u2014 Dwight Eisenhower”,“Global military spending (2023): $2.4 trillion. Cost to end world hunger (UN/Ceres2030): $33-45 billion/year additional. We choose.”,“Highest peace countries (Global Peace Index): Iceland, Ireland, Denmark, Austria, New Zealand. They share: strong safety nets, low inequality, high education.”,“The path: educated citizens who think critically, hold power accountable, care for land and each other, and refuse to be divided by those who profit from division.”]
+};
+D.altered=[
+{yr:“~621 BCE”,what:“Josiah’s ‘Discovery’ of Deuteronomy”,rel:“Judaism”,change:“King Josiah claimed priests ‘found’ the Book of Deuteronomy hidden in the Temple during renovations. This text commanded centralized worship ONLY in Jerusalem and the destruction of all other sacred sites.”,why:“Josiah needed to consolidate power. Competing temples and shrines (including Asherah groves) meant competing priests, competing revenue, competing authority. By ‘finding’ a text that said God demanded worship only at HIS temple, Josiah gained religious justification to destroy rivals and centralize both religious and political power.”,evidence:“Scholars (Friedman, Finkelstein) note Deuteronomy’s language and concerns match Josiah’s era, not Moses’s. The ‘discovery’ conveniently supported exactly the reforms Josiah wanted. Burn layers in archaeological sites confirm widespread shrine destruction during this period.”,impact:“Set the template for ‘discovering’ texts that justify power. Asherah worship was systematically destroyed. Women’s religious authority, centered at these groves/shrines, was eliminated.”},
+{yr:“325 CE”,what:“Council of Nicaea”,rel:“Christianity”,change:“Roman Emperor Constantine convened 300+ bishops to settle disputes about Christian doctrine. Established the Nicene Creed defining official beliefs about Jesus’s divine nature (against Arianism). Also standardized the date of Easter. Note: contrary to popular belief, Nicaea did NOT decide which books went into the Bible \u2014 that happened gradually over the following decades.”,why:“Constantine had just united the Roman Empire. He needed ONE religion with ONE doctrine to unify diverse peoples. Competing Christian groups with different beliefs about Jesus threatened political unity. Constantine didn’t care which version won \u2014 he cared that everyone agreed.”,evidence:“Constantine was not baptized until his deathbed. He continued using the pagan title Pontifex Maximus. He presided over the council as emperor, not as a believer. Political letters from the period show his primary concern was unity, not theology.”,impact:“Christianity became a political tool of empire. Bishops who disagreed (Arians) were exiled. A precedent was set: the emperor, not spiritual communities, would determine orthodox belief.”},
+{yr:“~367-397 CE”,what:“Biblical Canon Finalized”,rel:“Christianity”,change:“Bishop Athanasius (367 CE) first listed the 27 books of the New Testament. Council of Carthage (397 CE) confirmed this list. Dozens of other gospels were excluded: Gospel of Thomas, Gospel of Mary, Gospel of Philip, Gospel of Judas, Acts of Thecla, and many more.”,why:“The excluded texts had common themes that threatened church hierarchy: direct access to God without priests (Thomas), women as spiritual leaders and apostles (Mary, Thecla), and mystical/gnostic traditions that couldn’t be institutionally controlled. The selected texts supported hierarchy, central authority, and male leadership.”,evidence:“The excluded texts existed and were used by Christian communities for centuries. The Gospel of Thomas may predate some canonical gospels. The Gospel of Mary shows Mary Magdalene as a primary teacher whom Peter resented. Acts of Thecla showed a woman preaching and baptizing. These weren’t ‘fake’ \u2014 they were politically inconvenient.”,impact:“Christianity as practiced today is based on texts selected by 4th-century political processes, not by proximity to Jesus. Entire theological traditions were erased. Women’s leadership roles were written out of history.”},
+{yr:“~400 CE”,what:“Nag Hammadi Texts Buried”,rel:“Christianity”,change:“52 texts were sealed in a jar and buried in Egypt, likely by monks who knew they would be destroyed. Found by accident in 1945. Include the Gospel of Thomas, Gospel of Philip, Gospel of Truth, Sophia of Jesus Christ, and others.”,why:“After the canon was fixed and ‘heretical’ texts were ordered destroyed, some believers hid texts they considered sacred rather than burn them. The texts present radically different Christianity: Sophia (Wisdom) as a divine feminine figure, direct mystical experience over institutional authority, Mary Magdalene as a primary apostle.”,evidence:“The physical texts date to ~350-400 CE but contain material scholars date much earlier. The Gospel of Thomas contains sayings of Jesus with no narrative framework \u2014 possibly the oldest form of Jesus tradition. Sophia traditions predate Christianity itself, rooted in Jewish wisdom literature (Proverbs 8, Wisdom of Solomon).”,impact:“For 1,600 years, Christians had no access to these texts. The version of Christianity that shaped Western civilization was built on the ABSENCE of these voices. Their rediscovery in 1945 revealed how much was deliberately hidden.”},
+{yr:“553 CE”,what:“Second Council of Constantinople”,rel:“Christianity”,change:“Emperor Justinian condemned the teachings of Origen, including pre-existence of souls and what many interpret as reincarnation. These ideas, widespread in early Christianity, were declared heretical.”,why:“If souls exist before birth and can reincarnate, the Church loses urgency. Why convert now if you have many lives? Why fear hell if souls eventually progress? The doctrine of one life + eternal heaven or hell creates maximum urgency for the Church’s authority over salvation.”,evidence:“Origen (185-253 CE) was one of the most influential early Christian theologians. Church father Jerome, who initially supported Origen, later turned against him under political pressure. Multiple early Church writers reference pre-existence and soul progression.”,impact:“Removed a major philosophical tradition from Christianity. The single-life doctrine increased the Church’s power as the sole gateway to eternal salvation, creating existential dependence on institutional religion.”},
+{yr:“~650 CE”,what:“Uthman’s Quran Standardization”,rel:“Islam”,change:“Caliph Uthman ordered all variant copies of the Quran burned and standardized a single authorized text. Competing versions held by companions of Muhammad were destroyed.”,why:“Different regions were using slightly different versions, leading to theological disputes that threatened political unity of the rapidly expanding caliphate. Uthman needed one text to prevent the empire from fracturing along sectarian lines.”,evidence:“Historical sources (including Muslim historians like Ibn Abi Dawud) document that companions of Muhammad objected to the burning. Ibn Masud, one of Muhammad’s closest companions, refused to surrender his version and was reportedly beaten. The Sana’a manuscripts (found 1972) show textual variants predating Uthman’s standardization.”,impact:“We cannot fully compare what was lost. The standardization served political unity but eliminated textual diversity that could have provided richer understanding. This is not a judgment on the Quran’s spiritual content \u2014 it is a documented fact about political control of text.”},
+{yr:“1546 CE”,what:“Council of Trent”,rel:“Catholic Christianity”,change:“In response to Protestant Reformation, declared the Latin Vulgate the authoritative Bible. Added deuterocanonical books that Protestants rejected. Declared tradition equal to scripture. Banned unauthorized Bible translations and reading.”,why:“Luther’s Reformation was fueled by people reading the Bible themselves and discovering discrepancies with Church practice. The Church responded by controlling which Bible was official and restricting access. If people can’t read the text, they can’t question the institution.”,evidence:“Before Trent, William Tyndale was executed (1536) for translating the Bible into English. The Index of Forbidden Books (1559) banned thousands of texts. Galileo’s works were later placed on the Index in 1633 under the same framework.”,impact:“Kept millions from reading scripture in their own language for centuries. Maintained institutional interpretive monopoly. The Protestant/Catholic split reshaped global politics, wars, colonization patterns.”},
+{yr:“1611”,what:“King James Bible”,rel:“Protestant Christianity”,change:“Commissioned by King James I. Translation choices served political purposes. ‘Church’ used instead of ‘congregation’ (to support institutional hierarchy). ‘Bishop’ retained instead of ‘overseer’ (to support Anglican church structure). Passages on authority and obedience to rulers emphasized.”,why:“James I needed a Bible that supported the authority of the church AND the king. The Geneva Bible (popular with Puritans) had margin notes questioning the divine right of kings. James banned the Geneva Bible’s notes and created a version that supported royal and ecclesiastical authority.”,evidence:“James’s instructions to translators are documented: avoid marginal notes, use traditional ecclesiastical words, support existing church structure. The KJV translators were selected for political reliability.”,impact:“The KJV shaped English-speaking Christianity for 400 years. Its translation choices reinforced ideas about authority, gender roles, and institutional power that readers assumed were ‘original’ to the text.”},
+{yr:“1830-present”,what:“Book of Mormon Revisions”,rel:“LDS/Mormonism”,change:“Thousands of changes between original 1830 edition and current edition. Includes theological changes (Nephi changed from ‘the Eternal God’ to ‘the Son of the Eternal God’), racial language revisions (‘white and delightsome’ to ‘pure and delightsome’ in 1981), and grammatical corrections.”,why:“Early editions reflected theology that evolved as the church developed. Racial language became politically untenable. Changes were made to align text with current doctrine and social norms.”,evidence:“Original 1830 editions exist and are compared side-by-side. The LDS church has acknowledged changes while describing them as ‘corrections’ and ‘clarifications.’ Independent scholars document 3,900+ changes, though most are grammatical or typographical. The theological and racial changes are the substantive ones.”,impact:“Demonstrates how living religious texts continue to be modified by institutional authority. Members are often unaware of the extent of changes.”},
+{yr:“Ongoing”,what:“Translation as Theology”,rel:“All”,change:“Every translation of every religious text involves interpretation choices. Hebrew ‘almah’ (young woman) became Greek ‘parthenos’ (virgin) in Isaiah 7:14, creating the virgin birth doctrine. Arabic Quran passages about ‘houris’ are debated as meaning everything from ‘virgins’ to ‘white raisins.’ Sanskrit texts are translated differently by competing schools.”,why:“Translators bring their existing theology to translation. Once a translation becomes authoritative, the interpretation becomes ‘what God said.’ Political and theological agendas shape which meaning is chosen when multiple are possible.”,evidence:“Scholars across all traditions document these translation choices. Dead Sea Scrolls show Hebrew Bible variants. Pali Canon vs. Sanskrit Buddhist texts show divergences. Critical editions of every major text show how much variation exists.”,impact:“Billions of people base their lives on translations of translations, often unaware that the ‘original’ text supports multiple meanings. This is not an attack on faith \u2014 it is an invitation to study more deeply.”}
+];
+D.truth=[
+{era:“Prehistoric”,yr:“100,000+ yrs ago”,events:[“Burial goods suggest beliefs about afterlife \u2014 first evidence of abstract thought about reality.”,“Oral traditions preserve practical truths: which plants heal, when to plant, how to navigate.”,“Cave paintings (Lascaux, 17,000 yrs) record observations and possibly spiritual experiences.”,“Pattern recognition and cause-effect understanding develop through survival.”]},
+{era:“Ancient”,yr:“3000-500 BCE”,events:[“Written records preserve knowledge. Mathematical truths emerge in Mesopotamia and Egypt.”,“Vedas explore consciousness and the nature of reality (India, ~1500 BCE).”,“Pre-Socratic Greeks seek natural explanations over mythological (Thales, Heraclitus, 6th c. BCE).”,“Buddha: truth through direct experience and meditation (5th c. BCE).”,“Socrates, Plato, Aristotle: systematic approaches to truth through questioning, logic, observation.”,“Euclid’s Elements (300 BCE): truth through axioms and deductive proof.”]},
+{era:“Classical/Medieval”,yr:“500-1400 CE”,events:[“Islamic Golden Age: scholars preserve Greek knowledge, advance algebra, optics, medicine, astronomy.”,“Synthesis of faith and reason: Aquinas (Christian), Averroes and Avicenna (Islamic).”,“Universities emerge. Tension between revealed truth (scripture) and reasoned truth (philosophy).”,“Printing invented in China (868 CE) and Korea (1377) \u2014 democratizing knowledge before Gutenberg.”]},
+{era:“Renaissance/Scientific Revolution”,yr:“1400-1700”,events:[“Copernicus (1543): Earth orbits the Sun. Challenges 1,500 years of accepted cosmology.”,“Galileo: experimental verification. Imprisoned by Church for supporting heliocentrism.”,“Francis Bacon: empirical observation. Truth through what you can test, not what you’re told.”,“Descartes: ‘I think, therefore I am’ \u2014 certainty through systematic doubt.”,“Newton (1687): mathematical laws governing physical reality. Predictive truth.”]},
+{era:“Enlightenment”,yr:“1700-1800”,events:[“Reason, evidence, and human progress over tradition and authority.”,“Kant: what can we actually know vs. what we only believe we know?”,“Hume: even cause-and-effect is an assumption, not a certainty.”,“Democratic revolutions: political truth \u2014 people have rights not granted by kings.”]},
+{era:“19th Century”,yr:“1800s”,events:[“Darwin (1859): evolution by natural selection. Truth about origins without divine intervention.”,“Kierkegaard: subjective, existential truth matters alongside objective truth.”,“Mendeleev’s periodic table (1869): truth so well-structured it predicts undiscovered elements.”,“Nietzsche: questions whether ‘objective truth’ exists. Perspectivism.”,“Psychology becomes science (Wundt, 1879). The mind that seeks truth becomes subject of study.”]},
+{era:“20th Century”,yr:“1900s”,events:[“Einstein (1905-1915): reality is relative to the observer. Space and time bend.”,“Quantum mechanics (1920s-30s): reality is probabilistic, not deterministic. Observation affects outcome.”,“Godel’s incompleteness theorems (1931): any mathematical system has truths it cannot prove within itself.”,“Popper (1934): science advances by disproving, not proving. Falsifiability.”,“DNA structure discovered (1953): molecular basis of heredity. Biological truth.”,“Kuhn (1962): science doesn’t progress linearly \u2014 it has paradigm shifts.”,“Postmodernism (1960s-90s): questions grand narratives and claims of objective truth.”]},
+{era:“21st Century”,yr:“2000s-present”,events:[“Internet democratizes information but complicates verification. Anyone can publish.”,“Neuroscience reveals the brain constructs perceived reality. What you ‘see’ is a model, not raw data.”,”‘Post-truth’ era: emotional appeals override facts. Algorithms amplify what feels true.”,“AI and deepfakes blur authentic and fabricated. Seeing is no longer believing.”,“Climate science: 97%+ consensus ignored because truth conflicts with profit.”,“Global military spending: $2.4T/yr. Cost to end hunger: $33-45B/yr additional. We know the truth. We choose not to act on it.”]}
+];
+var SIM=[
+{q:“How should your region generate energy?”,opts:[
+{l:“Fossil fuels (cheap, fast)”,fx:{land:-12,water:-10,bio:-15,human:5,eq:3,edu:0,peace:-5},d:“GDP rises. Air/water drops. Cancer in 10 years.”},
+{l:“Renewables only”,fx:{land:-3,water:2,bio:5,human:8,eq:5,edu:5,peace:5},d:“Clean air. Slower rollout. Mining for panels still impacts.”},
+{l:“Nuclear + renewables”,fx:{land:-5,water:-2,bio:3,human:6,eq:5,edu:8,peace:3},d:“Reliable. Waste lasts 10,000 years.”},
+{l:“Let corporations decide”,fx:{land:-15,water:-12,bio:-18,human:-5,eq:-8,edu:-5,peace:-8},d:“Max extraction. Communities near plants suffer.”}
+]},
+{q:“How should food be produced?”,opts:[
+{l:“Industrial agriculture”,fx:{land:-15,water:-12,bio:-20,human:3,eq:3,edu:0,peace:-3},d:“Cheap food. Soil gone in 60 years. Pollinators die.”},
+{l:“Regenerative farming”,fx:{land:12,water:8,bio:15,human:10,eq:5,edu:8,peace:8},d:“Soil rebuilds. 3-5 years to transition.”},
+{l:“Lab-grown + vertical”,fx:{land:8,water:10,bio:5,human:5,eq:0,edu:10,peace:3},d:“Less land. High tech. Displaces farmers.”},
+{l:“Export cash crops”,fx:{land:-18,water:-15,bio:-12,human:-10,eq:-10,edu:-8,peace:-10},d:“Monocultures. Local hunger. Foreign profit.”}
+]},
+{q:“Who controls water?”,opts:[
+{l:“Public utility”,fx:{land:2,water:8,bio:3,human:10,eq:8,edu:3,peace:5},d:“Affordable. Needs tax funding.”},
+{l:“Private corporations”,fx:{land:-3,water:-5,bio:-5,human:-8,eq:-10,edu:0,peace:-8},d:“Prices rise 30-50%. Poor lose access.”},
+{l:“Community watersheds”,fx:{land:8,water:12,bio:10,human:12,eq:10,edu:10,peace:10},d:“Indigenous models. Sustainable. Slow to scale.”},
+{l:“No regulation”,fx:{land:-10,water:-15,bio:-8,human:-12,eq:-8,edu:-5,peace:-10},d:“Corps extract freely. Flint, Michigan.”}
+]},
+{q:“How are minerals extracted?”,opts:[
+{l:“Cheap extraction (current)”,fx:{land:-18,water:-12,bio:-15,human:-15,eq:-12,edu:0,peace:-10},d:“Child labor. Cheap phones. Congo model.”},
+{l:“Ethical mining, fair wages”,fx:{land:-8,water:-5,bio:-5,human:8,eq:8,edu:5,peace:5},d:“Workers safe. Phones cost $50-100 more.”},
+{l:“Recycling-first”,fx:{land:5,water:3,bio:5,human:8,eq:5,edu:10,peace:5},d:“80% less damage. Needs infrastructure.”},
+{l:“Ban mining, import all”,fx:{land:8,water:5,bio:8,human:-3,eq:-5,edu:0,peace:-5},d:“Your land clean. Someone else’s kids mine.”}
+]},
+{q:“How is AI governed?”,opts:[
+{l:“Unregulated”,fx:{land:0,water:0,bio:-3,human:-5,eq:-8,edu:3,peace:-10},d:“Fast innovation. Deepfakes. Surveillance.”},
+{l:“Regulated + transparent”,fx:{land:0,water:0,bio:2,human:8,eq:8,edu:10,peace:8},d:“Slower but safer. Bias audits. Rights preserved.”},
+{l:“Government-controlled”,fx:{land:0,water:0,bio:0,human:-10,eq:-5,edu:-10,peace:-12},d:“Surveillance state. Social credit.”},
+{l:“Community-owned co-ops”,fx:{land:2,water:2,bio:3,human:12,eq:12,edu:12,peace:10},d:“Data owned by users. Hard to compete.”}
+]},
+{q:“What does education teach?”,opts:[
+{l:“State propaganda”,fx:{land:-5,water:0,bio:-3,human:-10,eq:-8,edu:-15,peace:-12},d:“Obedient workers. History rewritten.”},
+{l:“Critical thinking + real history”,fx:{land:5,water:3,bio:5,human:15,eq:10,edu:15,peace:12},d:“Citizens question power. Innovation rises.”},
+{l:“Corporate-sponsored”,fx:{land:-3,water:0,bio:0,human:-5,eq:-5,edu:-5,peace:-5},d:“Free but branded. Students become consumers.”},
+{l:“Privatized (pay to learn)”,fx:{land:0,water:0,bio:0,human:-12,eq:-15,edu:-10,peace:-8},d:“Rich learn. Poor don’t. Gap widens.”}
+]},
+{q:“How are workers treated?”,opts:[
+{l:“Strong unions + living wage”,fx:{land:3,water:2,bio:2,human:15,eq:15,edu:5,peace:10},d:“Middle class grows. Spending increases.”},
+{l:“Gig economy (no protections)”,fx:{land:-2,water:0,bio:0,human:-12,eq:-10,edu:-5,peace:-8},d:“Flexible. No benefits. One illness = ruin.”},
+{l:“Universal basic income”,fx:{land:3,water:2,bio:3,human:12,eq:12,edu:8,peace:10},d:“Everyone has a floor. Funded by wealth tax.”},
+{l:“Automation, no safety net”,fx:{land:0,water:0,bio:0,human:-18,eq:-15,edu:-8,peace:-15},d:“Efficient. Mass unemployment. Unrest.”}
+]},
+{q:“How is society governed?”,opts:[
+{l:“Transparent democracy”,fx:{land:5,water:5,bio:5,human:12,eq:10,edu:10,peace:12},d:“Slow but accountable. Needs informed citizens.”},
+{l:“Corporate oligarchy”,fx:{land:-12,water:-8,bio:-10,human:-15,eq:-18,edu:-10,peace:-15},d:“GDP up. People suffer. Environment destroyed.”},
+{l:“Authoritarian”,fx:{land:-5,water:-3,bio:-5,human:-18,eq:-10,edu:-12,peace:-18},d:“Fast. No freedom. Works until leader fails.”},
+{l:“Indigenous council model”,fx:{land:12,water:10,bio:15,human:10,eq:8,edu:8,peace:15},d:“7-generation thinking. Sustainable for centuries.”}
+]}
+];
+var MI=[
+{k:“land”,l:“Land”,i:”\uD83C\uDF3F”,c:”#34d399”},
+{k:“water”,l:“Water”,i:”\uD83D\uDCA7”,c:”#22d3ee”},
+{k:“bio”,l:“Biodiversity”,i:”\uD83E\uDD8B”,c:”#a78bfa”},
+{k:“human”,l:“Human”,i:”\u2764\uFE0F”,c:”#f472b6”},
+{k:“eq”,l:“Equality”,i:”\u2696\uFE0F”,c:”#fbbf24”},
+{k:“edu”,l:“Education”,i:”\uD83D\uDCDA”,c:”#fb923c”},
+{k:“peace”,l:“Peace”,i:”\uD83D\uDD4A\uFE0F”,c:”#4a9eff”}
+];
+// === APP STATE ===
+var state={tab:“resources”,met:{land:50,water:50,bio:50,human:50,eq:50,edu:50,peace:50},rd:0,gh:[]};
+
+var TABS=[
+{id:“resources”,l:“Resources”},{id:“routes”,l:“Trade Routes”},{id:“wealth”,l:“Wealth”},
+{id:“shadow”,l:“Shadow”},{id:“religion”,l:“Religion”},{id:“origins”,l:“Faith Origins”},
+{id:“altered”,l:“Altered Texts”},{id:“truth”,l:“Truth Timeline”},
+{id:“prop”,l:“Propaganda”},{id:“women”,l:“Women”},{id:“tribal”,l:“Race”},
+{id:“edu”,l:“Education”},{id:“events”,l:“Headlines”},{id:“tech”,l:“Tech”},
+{id:“heritage”,l:“Heritage Fdn”},{id:“crisis”,l:“Hunger/Disease”},
+{id:“solutions”,l:“Solutions”},{id:“game”,l:“Simulator”}
+];
+
+function clamp(v){return Math.max(0,Math.min(100,v));}
+
+function pick(oi){
+var opt=SIM[state.rd].opts[oi];
+MI.forEach(function(m){state.met[m.k]=clamp(state.met[m.k]+(opt.fx[m.k]||0));});
+state.gh.push({q:SIM[state.rd].q,a:opt.l,d:opt.d});
+state.rd++;
+render();
+}
+
+function resetSim(){
+state.met={land:50,water:50,bio:50,human:50,eq:50,edu:50,peace:50};
+state.rd=0;state.gh=[];render();
+}
+
+function setTab(id){state.tab=id;render();document.getElementById(‘mn’).scrollTop=0;window.scrollTo(0,0);}
+
+// === TAB RENDERERS ===
+var R={};
+
+R.resources=function(){
+var s=’<div class="tx">Nations compete for natural resources. Control supply = set prices, make alliances, pressure countries.</div>’;
+D.res.forEach(function(r){
+s+=’<div class="cd"><div style="font-size:17px;font-weight:700;margin-bottom:8px">’+h(r.n)+’</div>’;
+r.t.forEach(function(t,j){
+s+=’<div style="display:flex;gap:8px;padding:5px 0;'+(j<r.t.length-1?'border-bottom:1px solid #1e1e2e':'')+'"><b style="min-width:22px;color:'+(j===0?'#fbbf24':'#e0e0e8')+'">’+(j+1)+’.</b><div><b>’+h(t.c)+’</b> ‘+tg(t.a,’#22d3ee’)+’<div style="font-size:12px;color:#8888a0;margin-top:2px">’+h(t.r)+’</div></div></div>’;
+});
+s+=’<div class="bx"><div style="font-size:12px;font-weight:600;color:#fbbf24">Why this matters:</div><div style="font-size:12px;color:#8888a0;line-height:1.6">’+h(r.w)+’</div></div>’;
+s+=’<div class="bx"><div style="font-size:12px;font-weight:600;color:#f87171">Competition:</div><div style="font-size:12px;color:#8888a0;line-height:1.6">’+h(r.f)+’</div></div></div>’;
+});
+return s;
+};
+
+R.routes=function(){
+var s=’<div class="tx">90% of what you buy traveled by ship. These chokepoints control trade.</div>’;
+D.routes.forEach(function(r){
+s+=’<div class="cd"><div style="font-size:16px;font-weight:700;margin-bottom:4px">’+h(r.n)+’</div>’+tg(r.l,’#22d3ee’)+fc(‘Flow’,r.fl)+fc(‘Risk’,r.ri)+fc(‘Control’,r.ct)+’</div>’;
+});
+return s;
+};
+
+R.wealth=function(){
+var s=’<div class="tx">Wealth is actively hidden through structures most never learn about. All data below from public records.</div>’;
+s+=hd(‘Inequality’)+li(D.wealth.ineq,’#fbbf24’);
+s+=hd(‘Tax Havens’,’#f87171’);
+D.wealth.havens.forEach(function(x){s+=fc(x.l,x.v);});
+s+=hd(‘How Wealth Hides’,’#a78bfa’)+li(D.wealth.hide,’#a78bfa’);
+s+=hd(‘Top US Lobbying Spenders (Public Record)’,’#4ade80’);
+s+=’<div class="tx" style="font-size:11px;margin-bottom:8px">All figures from Lobbying Disclosure Act filings, compiled by OpenSecrets.org and FEC records. Lobbying is a legal activity. These are documented expenditures, not accusations.</div>’;
+D.wealth.lobby.forEach(function(x){s+=’<div class="li" style="border-left-color:#4ade80">’+h(x)+’</div>’;});
+return s;
+};
+
+R.shadow=function(){
+var s=’<div class="tx">Shadow economy: $2-10T/year in illegal activities destabilizing countries.</div>’;
+D.shadow.forEach(function(x){
+s+=’<div class="cd"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>’+h(x.n)+’</b>’+tg(x.e,’#f87171’)+’</div><div class="tx">’+h(x.d)+’</div><div style="font-size:11px;color:#55556a">Source: ‘+h(x.s)+’</div></div>’;
+});
+return s;
+};
+
+R.religion=function(){
+var s=’<div class="tx">Religious organizations as economic entities. Facts, not opinions about faith.</div>’;
+D.relig.forEach(function(r){
+s+=’<div class="cd"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px"><b>’+h(r.n)+’</b>’+tg(r.m,’#a78bfa’)+’</div>’+fc(‘Money’,r.fi)+fc(‘Tax’,r.tx)+fc(‘Women’,r.wo)+fc(‘Origin’,r.or)+’</div>’;
+});
+return s;
+};
+
+R.origins=function(){
+var s=’<div class="tx">Every religion emerged from specific historical, cultural, and political conditions. Understanding origins separates spiritual practice from institutional power. This is not an attack on faith \u2014 it is an invitation to understand how faith has been shaped by human hands.</div>’;
+D.orig.forEach(function(r){
+s+=’<div class="cd"><div style="font-size:15px;font-weight:700;margin-bottom:6px;color:#22d3ee">’+h(r.n)+’</div><div class="tx">’+h(r.d)+’</div>’;
+if(r.ctx){s+=’<div class="bx" style="border-left:3px solid #fbbf24"><div style="font-size:12px;font-weight:600;color:#fbbf24;margin-bottom:3px">Context:</div><div style="font-size:12px;color:#8888a0;line-height:1.6">’+h(r.ctx)+’</div></div>’;}
+s+=’</div>’;
+});
+s+=’<div class="cd" style="border-color:rgba(74,158,255,.27);margin-top:14px"><div style="font-size:14px;font-weight:700;color:#4a9eff;margin-bottom:6px">A Pattern Emerges</div><div class="tx">Every major religion began as a response to suffering, inequality, or spiritual seeking. Every one was later adapted by political power to serve institutional needs. The original teachers \u2014 Jesus, Muhammad, Buddha, Guru Nanak \u2014 consistently challenged the powerful on behalf of the poor and marginalized. The institutions built in their names often did the opposite. Knowing this history is not a rejection of faith. It is a reclamation of it.</div></div>’;
+return s;
+};
+
+R.altered=function(){
+var s=’<div class="tx">Throughout history, people in positions of power have altered, selected, suppressed, and retranslated religious texts to serve political needs. These are documented facts, not opinions about faith. Every alteration below has scholarly evidence. Understanding what was changed \u2014 and WHY \u2014 is essential to understanding the world we inherited.</div>’;
+s+=’<div class="cd" style="border-color:rgba(251,191,36,.27)"><div style="font-size:13px;color:#fbbf24;font-weight:600;margin-bottom:6px">Why This Matters</div><div class="tx">If a text has been altered by humans in power, that does not mean the original spiritual truth is invalid. It means you deserve to know what was changed, by whom, and why \u2014 so you can seek the deeper truth for yourself. Knowledge is not the enemy of faith. Deception is.</div></div>’;
+D.altered.forEach(function(a){
+s+=’<div class="cd"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px">’+tg(a.yr,’#22d3ee’)+’ ‘+tg(a.rel,’#a78bfa’)+’</div>’;
+s+=’<div style="font-size:15px;font-weight:700;margin-bottom:8px">’+h(a.what)+’</div>’;
+s+=’<div class="fc"><b>What changed: </b>’+h(a.change)+’</div>’;
+s+=’<div class="fc" style="border-left:3px solid #f87171"><b style="color:#f87171">WHY \u2014 Who benefited: </b>’+h(a.why)+’</div>’;
+s+=’<div class="fc" style="border-left:3px solid #34d399"><b style="color:#34d399">Evidence: </b>’+h(a.evidence)+’</div>’;
+s+=’<div class="fc" style="border-left:3px solid #fbbf24"><b style="color:#fbbf24">Lasting impact: </b>’+h(a.impact)+’</div>’;
+s+=’</div>’;
+});
+s+=’<div class="cd" style="border-color:rgba(74,158,255,.27);margin-top:14px"><div style="font-size:14px;font-weight:700;color:#4a9eff;margin-bottom:6px">The Pattern</div><div class="tx">Across every tradition, the pattern repeats: a spiritual teacher challenges power. An institution forms in their name. That institution edits, selects, and translates texts to consolidate its own authority. The original message of compassion, justice, and liberation is gradually replaced by rules that serve the institution. Recognizing this pattern does not destroy faith \u2014 it liberates it from the cage of institutional control. The truth was there before the edits. It is still there underneath.</div></div>’;
+return s;
+};
+
+R.truth=function(){
+var s=’<div class="tx">How humanity has pursued, understood, and fought over truth across 100,000 years. The search for truth is not linear progress \u2014 it is layered complexity, with each era building on and sometimes contradicting what came before.</div>’;
+D.truth.forEach(function(t){
+s+=’<div class="cd"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px"><b style="font-size:15px;color:#22d3ee">’+h(t.era)+’</b>’+tg(t.yr,’#a78bfa’)+’</div>’;
+t.events.forEach(function(e){
+s+=’<div class="li" style="border-left-color:#4a9eff">’+h(e)+’</div>’;
+});
+s+=’</div>’;
+});
+s+=hd(‘Frameworks for Truth (coexisting today)’,’#34d399’);
+var fw=[
+{n:“Scientific”,d:“Through peer review, replication, falsifiability. Strongest for material questions.”},
+{n:“Mathematical”,d:“Through logical proof and axioms. The most certain form of truth, but limited to abstract systems.”},
+{n:“Legal”,d:“Through evidence and procedural standards. ‘Beyond reasonable doubt’ is not certainty.”},
+{n:“Spiritual/Experiential”,d:“Through direct experience, meditation, contemplation. Cannot be externally verified but profoundly real to the experiencer.”},
+{n:“Pragmatic”,d:“Truth is what works. If it consistently produces good results, treat it as true.”},
+{n:“Indigenous/Ecological”,d:“Truth through long observation of natural systems across generations. Increasingly validated by modern ecology.”},
+{n:“Consensus”,d:“Truth as collective agreement. Democracy, peer review, and cultural norms all use this \u2014 but majorities can be wrong.”}
+];
+fw.forEach(function(f){s+=’<div class="cd"><b style="color:#34d399">’+h(f.n)+’</b><div class="tx">’+h(f.d)+’</div></div>’;});
+s+=’<div class="cd" style="border-color:rgba(74,158,255,.27);margin-top:14px"><div style="font-size:14px;font-weight:700;color:#4a9eff;margin-bottom:6px">The Ongoing Tension</div><div class="tx">Humanity has not converged on a single definition of truth. We have developed multiple, sometimes complementary, sometimes competing ways of seeking understanding. Each works in its domain. Each has limits. The danger is not disagreement about truth \u2014 it is when powerful institutions claim a monopoly on truth and punish those who question. The antidote is not cynicism (nothing is true) or dogma (only my truth is true). The antidote is humility, curiosity, and the courage to keep asking.</div></div>’;
+return s;
+};
+
+R.prop=function(){
+var s=’<div class="tx">Propaganda: information shaped for someone else's benefit.</div>’;
+D.prop.forEach(function(p){
+s+=’<div class="cd"><b>’+h(p.n)+’</b>’+fc(‘Examples’,p.ex)+fc(‘Method’,p.m)+fc(‘Why’,p.w)+fc(‘Reach’,p.r)+’<div style="font-size:11px;color:#55556a">Source: ‘+h(p.s)+’</div></div>’;
+});
+return s;
+};
+
+R.women=function(){
+var s=’<div class="tx">Women were systematically erased from authority. Biology, archaeology, and history prove it.</div>’;
+s+=hd(‘Biology: The Mother as Architect’,’#f472b6’);
+D.women.bio.forEach(function(b){s+=fc(b.l,b.v);});
+s+=’<div class="cd" style="border-color:rgba(244,114,182,.27)"><div class="tx"><b style="color:#f472b6">Biological precedent:</b> Mother provides 99.9% of cellular architecture and 100% of energy. To legislate against her autonomy is to act against the primary engine of life.</div></div>’;
+s+=hd(‘Archaeological Evidence’,’#fbbf24’);
+D.women.arch.forEach(function(a){s+=fc(a.l,a.v);});
+s+=hd(‘Current Oppression’,’#f87171’);
+D.women.opp.forEach(function(o){s+=’<div class="cd"><b>’+h(o.r)+’</b><div class="tx">’+h(o.f)+’</div></div>’;});
+s+=hd(‘Methods of Erasure’,’#a78bfa’)+li(D.women.erase,’#a78bfa’);
+s+=’<div class="cd" style="border-color:rgba(251,191,36,.27);margin-top:14px"><div style="font-size:14px;font-weight:700;color:#fbbf24;margin-bottom:6px">The Unbroken Fire</div><div class="tx">Your mitochondrial DNA traces an unbroken maternal line through ~8,000 generations \u2014 200,000 years. The texts were burned. The groves destroyed. The laws written against it. But the biology cannot be edited. The cellular record is the oldest gospel, and it names the mother as the architect.</div></div>’;
+return s;
+};
+
+R.tribal=function(){
+var s=’<div class="tx">Division is engineered. Understanding the biology and who profits is step one.</div>’;
+s+=hd(‘Why Division Works: Biology’,’#fb923c’)+li(D.tribal.bio,’#fb923c’);
+s+=’<div class="cd" style="border-color:rgba(248,113,113,.27)"><b style="color:#f87171">Who wins?</b><div class="tx">’+h(D.tribal.whoWins)+’</div></div>’;
+s+=hd(‘Colonial Theft Ledger’,’#f87171’);
+D.tribal.colon.forEach(function(c){s+=’<div class="cd"><b>’+h(c.n)+’</b><div class="tx">’+h(c.d)+’</div>’+fc(‘Who profited’,c.who)+’</div>’;});
+s+=hd(‘Marginalized Today’,’#a78bfa’);
+D.tribal.margin.forEach(function(m){s+=’<div class="cd"><b>’+h(m.g)+’</b><div class="tx">’+h(m.f)+’</div></div>’;});
+return s;
+};
+
+R.edu=function(){
+var s=’<div class="tx">Whoever controls what children learn controls the future.</div>’;
+D.edu.forEach(function(e){
+s+=’<div class="cd"><b style="color:#22d3ee">’+h(e.ct)+’</b>’+fc(‘Control’,e.ctrl)+fc(‘Propaganda’,e.prop)+fc(‘Who benefits’,e.who)+’</div>’;
+});
+return s;
+};
+
+R.events=function(){
+var s=’<div class="tx">Who paid, who profits, who gets hurt. Follow the money behind headlines.</div>’;
+D.events.forEach(function(e){s+=’<div class="cd"><b>’+h(e.h)+’</b>’+fc(‘Money’,e.m)+fc(‘Human cost’,e.ex)+fc(‘Context’,e.cx)+’</div>’;});
+return s;
+};
+
+R.tech=function(){
+var s=’<div class="tx">Technology is the new oil. Who controls AI, chips, and data controls the century.</div>’;
+D.tech.forEach(function(t){
+s+=’<div class="cd"><b>’+h(t.a)+’</b>’+fc(‘Controls’,t.w)+fc(‘Stakes’,t.s)+’<div class="bx"><b style="font-size:12px;color:#fbbf24">Why: </b><span style="font-size:12px;color:#8888a0">’+h(t.y)+’</span></div></div>’;
+});
+return s;
+};
+
+R.heritage=function(){
+var s=’<div class="tx">The Heritage Foundation and Project 2025: documented facts about one of the most influential policy organizations in US history.</div>’;
+s+=’<div class="cd"><b>What It Is</b><div class="tx">’+h(D.heritage.what)+’</div></div>’;
+s+=’<div class="cd"><b>Funding</b><div class="tx">’+h(D.heritage.funding)+’</div></div>’;
+s+=hd(‘Project 2025: Key Proposals’,’#f87171’)+li(D.heritage.p2025,’#f87171’);
+s+=hd(‘Impact Analysis’,’#fb923c’)+li(D.heritage.impact,’#fb923c’);
+s+=’<div class="cd"><b>Track Record</b><div class="tx">’+h(D.heritage.counter)+’</div></div>’;
+return s;
+};
+
+R.crisis=function(){
+var s=hd(‘Hunger’)+’<div class="tx">The world produces enough for everyone. Hunger is a distribution and power problem.</div>’+li(D.hunger.facts,’#fbbf24’);
+s+=hd(‘Disease’,’#f87171’)+’<div class="tx">Most deaths from preventable causes. Access, not medicine, is the barrier.</div>’+li(D.hunger.disease,’#f87171’);
+s+=hd(‘Greed’,’#a78bfa’)+’<div class="tx">The numbers showing how wealth concentrates while people suffer.</div>’+li(D.hunger.greed,’#a78bfa’);
+return s;
+};
+
+R.solutions=function(){
+var s=’<div class="tx">Real, attainable actions. Not hope. Not slogans. Things you can do this week, this year, this generation.</div>’;
+s+=hd(‘What YOU Can Do Today’,’#34d399’);
+D.solutions.personal.forEach(function(x){s+=’<div class="cd"><b style="color:#34d399">’+h(x.a)+’</b><div class="tx">’+h(x.d)+’</div></div>’;});
+s+=hd(‘What Communities Can Build’,’#22d3ee’);
+D.solutions.community.forEach(function(x){s+=’<div class="cd"><b style="color:#22d3ee">’+h(x.a)+’</b><div class="tx">’+h(x.d)+’</div></div>’;});
+s+=hd(‘Systemic Changes to Demand’,’#a78bfa’);
+D.solutions.systemic.forEach(function(x){s+=’<div class="cd"><b style="color:#a78bfa">’+h(x.a)+’</b><div class="tx">’+h(x.d)+’</div></div>’;});
+s+=hd(‘The Path to Peace’,’#4a9eff’)+li(D.solutions.peace,’#4a9eff’);
+s+=hd(‘Protect This Knowledge’,’#f87171’);
+s+=’<div class="cd" style="border-color:rgba(248,113,113,.27);margin-top:14px">’;
+s+=’<div class="tx" style="color:#e0e0e8;font-size:14px;line-height:1.8">’;
+s+=’<b style="color:#f87171">This file belongs to everyone.</b><br><br>’;
+s+=‘Throughout history, information that challenges power has been burned, banned, hidden, or drowned in noise. This document uses only public records, peer-reviewed research, and official government data. There is nothing illegal in it. But that has never stopped powerful interests from suppressing what is inconvenient.<br><br>’;
+s+=’<b style="color:#4ade80">What you can do right now:</b><br>’;
+s+=’<span style="color:#4ade80">\u2022</span> <b>Download this file.</b> Right-click \u2192 Save As. It is one HTML file. It works offline, on any device, forever.<br>’;
+s+=’<span style="color:#4ade80">\u2022</span> <b>Share it.</b> Email it, text it, post it, AirDrop it. It is 100KB. Smaller than a photo.<br>’;
+s+=’<span style="color:#4ade80">\u2022</span> <b>Host your own copy.</b> Upload to GitHub Pages, Netlify, Vercel, or any web host. Free. Takes 5 minutes.<br>’;
+s+=’<span style="color:#4ade80">\u2022</span> <b>Translate it.</b> This is CC0 Public Domain. You may freely translate it into any language without permission.<br>’;
+s+=’<span style="color:#4ade80">\u2022</span> <b>Teach from it.</b> Use it in classrooms, community centers, libraries, book clubs, family discussions.<br>’;
+s+=’<span style="color:#4ade80">\u2022</span> <b>Improve it.</b> Find an error? A missing source? Fork it and make it better. Truth is a collaborative project.<br><br>’;
+s+=’<b style="color:#fbbf24">No one can take it down if everyone has it.</b><br>’;
+s+=‘No login. No paywall. No ads. No tracking. No app store. No server to shut off. Just facts, for free, forever.<br><br>’;
+s+=‘For the good of all and the harm of none.’;
+s+=’</div></div>’;
+return s;
+};
+R.game=function(){
+var avg=Math.round(MI.reduce(function(s,m){return s+state.met[m.k];},0)/MI.length);
+var grade=avg>=80?“Peaceful World”:avg>=65?“Hopeful Progress”:avg>=50?“Fragile Balance”:avg>=35?“Growing Crisis”:“Collapse”;
+var gc=avg>=80?”#34d399”:avg>=65?”#22d3ee”:avg>=50?”#fbbf24”:avg>=35?”#fb923c”:”#f87171”;
+
+var s=’<div class="tx">You lead 10 million people. Every choice has tradeoffs. There are no perfect answers. The goal is peace.</div>’;
+
+// Metrics grid
+s+=’<div class="gd">’;
+MI.forEach(function(m){
+var v=state.met[m.k];var cl=v>=60?”#34d399”:v>=35?”#fbbf24”:”#f87171”;
+s+=’<div class="mt"><div style="font-size:16px">’+m.i+’</div><div style="font-size:10px;color:#55556a">’+m.l+’</div><div style="font-size:18px;font-weight:700;color:'+cl+'">’+v+’</div><div class="br"><div style="background:'+cl+';width:'+v+'%"></div></div></div>’;
+});
+s+=’</div>’;
+
+// Grade
+s+=’<div class="cd" style="text-align:center;margin-bottom:14px"><div style="font-size:12px;color:#55556a">World State</div><div style="font-size:22px;font-weight:700;color:'+gc+'">’+grade+’</div><div style="font-size:12px;color:#8888a0">Average: ‘+avg+’/100 | Round ‘+state.rd+’/’+SIM.length+’</div></div>’;
+
+// Current question
+if(state.rd<SIM.length){
+var q=SIM[state.rd];
+s+=’<div class="cd"><div style="font-size:14px;font-weight:600;margin-bottom:10px">Round ‘+(state.rd+1)+’: ‘+h(q.q)+’</div>’;
+q.opts.forEach(function(opt,i){
+s+=’<button class="ob" onclick="pick('+i+')"><b>’+h(opt.l)+’</b><br><span style="font-size:12px;color:#8888a0">’+h(opt.d)+’</span></button>’;
+});
+s+=’</div>’;
+}
+
+// Results
+if(state.rd>=SIM.length){
+var msg=avg>=80?“You built a world where land, water, animals, AI, and humans thrive together. This is peace.”:avg>=65?“Real hope. Some systems strong. Others need work. The path is visible.”:avg>=50?“Fragile balance. One crisis could tip the scales.”:avg>=35?“Growing suffering. Without change, collapse within a generation.”:“Systems failed. But it can be rebuilt. Try different choices.”;
+s+=’<div class="cd" style="text-align:center;border-color:'+gc+'44"><div style="font-size:16px;font-weight:700;color:'+gc+';margin-bottom:6px">Your world: ‘+grade+’</div><div class="tx">’+msg+’</div></div>’;
+s+=hd(‘Your Decisions’);
+state.gh.forEach(function(x){
+s+=’<div class="cd"><b style="font-size:12px">’+h(x.q)+’</b><div class="tx">You chose: <b style="color:#22d3ee">’+h(x.a)+’</b> \u2014 ‘+h(x.d)+’</div></div>’;
+});
+s+=’<div style="text-align:center;margin-top:12px"><button class="rb" onclick="resetSim()">Try Again \u2014 Build a Better World</button></div>’;
+}
+
+return s;
+};
+
+// === MAIN RENDER ===
+function render(){
+// Tabs
+var tb=’’;
+TABS.forEach(function(t){
+tb+=’<button class="'+(state.tab===t.id?'on':'')+'" onclick="setTab(\''+t.id+'\')">’+t.l+’</button>’;
+});
+document.getElementById(‘tabs’).innerHTML=tb;
+
+// Content
+var fn=R[state.tab];
+document.getElementById(‘mn’).innerHTML=fn?fn():’’;
+}
+
+// Initialize
+render();
+</script>
+
+</body>
+</html>
